@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INK.STUDIO | Finalizar Compra</title>
+    <meta name="description" content="Conclua sua compra de piercings e alargadores com segurança.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-wrapper {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .form-section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--surface-gray);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid var(--surface-gray);
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            background: var(--bg-color);
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .payment-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .payment-tab {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--surface-gray);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: white;
+        }
+        .payment-tab.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #fff0f0;
+        }
+        .order-summary {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .order-summary h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--surface-gray);
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--surface-gray);
+            font-size: 0.95rem;
+        }
+        .order-item span:last-child {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .order-total span:last-child {
+            color: var(--primary);
+        }
+        .security-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">INK<span>.</span>STUDIO</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="portfolio.html">Portfólio</a>
+                <a href="loja.html">Loja</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding: 60px 0;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 0.5rem;">Finalizar Compra</h1>
+            <p style="color: var(--text-gray);">Checkout seguro e rápido para você</p>
+        </div>
+
+        <div class="checkout-wrapper" id="checkout-form-wrapper">
+            <!-- Formulário -->
+            <div>
+                <!-- Dados Pessoais -->
+                <div class="form-section" style="margin-bottom: 25px;">
+                    <h2>📦 Dados de Entrega</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" id="nome" placeholder="Seu nome" autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Sobrenome</label>
+                            <input type="text" id="sobrenome" placeholder="Seu sobrenome" autocomplete="family-name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>CEP</label>
+                            <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="tel" id="tel" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" id="endereco" placeholder="Rua, número, complemento" autocomplete="street-address">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cidade</label>
+                            <input type="text" id="cidade" placeholder="Sua cidade" autocomplete="address-level2">
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="estado" autocomplete="address-level1">
+                                <option value="">Selecione</option>
+                                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                                <option>SP</option><option>SE</option><option>TO</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagamento -->
+                <div class="form-section">
+                    <h2>💳 Forma de Pagamento</h2>
+                    <div class="payment-tabs">
+                        <div class="payment-tab active" id="tab-cartao" onclick="selectTab('cartao')">💳 Cartão</div>
+                        <div class="payment-tab" id="tab-pix" onclick="selectTab('pix')">Pix</div>
+                        <div class="payment-tab" id="tab-boleto" onclick="selectTab('boleto')">Boleto</div>
+                    </div>
+
+                    <!-- Cartão de Crédito -->
+                    <div id="form-cartao">
+                        <div class="form-group">
+                            <label>Número do Cartão</label>
+                            <input type="text" id="num-cartao" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome no Cartão</label>
+                            <input type="text" id="nome-cartao" placeholder="Como está no cartão" autocomplete="cc-name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Validade</label>
+                                <input type="text" id="validade" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="cvv" placeholder="000" maxlength="4">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Parcelas</label>
+                            <select id="parcelas">
+                                <option>1x sem juros</option>
+                                <option>2x sem juros</option>
+                                <option>3x sem juros</option>
+                                <option>4x com juros</option>
+                                <option>6x com juros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pix -->
+                    <div id="form-pix" style="display:none; text-align: center; padding: 30px 0;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📱</div>
+                        <p style="font-size: 1.1rem; color: var(--text-gray);">Após confirmar o pedido, você verá o QR Code e a chave Pix.</p>
+                        <p style="margin-top: 10px; color: var(--text-gray); font-size: 0.9rem;">Desconto de <strong style="color: var(--primary);">5%</strong> ao pagar via Pix!</p>
+                    </div>
+
+                    <!-- Boleto -->
+                    <div id="form-boleto" style="display:none; text-align: center; padding: 30px 0;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🧾</div>
+                        <p style="font-size: 1.1rem; color: var(--text-gray);">O boleto será gerado após a confirmação e vence em 3 dias úteis.</p>
+                    </div>
+
+                    <button class="btn" id="btn-finalizar" style="width: 100%; margin-top: 20px; padding: 1rem; font-size: 1.1rem;" onclick="finalizarPedido()">
+                        Confirmar Pedido
+                    </button>
+                    <div class="security-badges">
+                        <div class="badge">🔒 SSL Seguro</div>
+                        <div class="badge">🛡️ Compra Protegida</div>
+                        <div class="badge">✅ Dados Criptografados</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo do Pedido -->
+            <div class="order-summary">
+                <h2>🛒 Resumo do Pedido</h2>
+                <div id="cart-items">
+                    <div class="order-item">
+                        <span>Piercing Industrial de Prata</span>
+                        <span>R$ 145,00</span>
+                    </div>
+                    <div class="order-item">
+                        <span>Ponto de Luz (Nostril)</span>
+                        <span>R$ 80,00</span>
+                    </div>
+                </div>
+                <div class="order-item" style="margin-top: 5px;">
+                    <span style="color: var(--text-gray);">Frete</span>
+                    <span style="color: #4caf50; font-weight: 600;">Grátis</span>
+                </div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <span>R$ 225,00</span>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="loja.html" style="font-size: 0.9rem; color: var(--text-gray);">← Voltar para a Loja</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensagem de Sucesso -->
+        <div class="success-message" id="success-message">
+            <div class="success-icon">🎉</div>
+            <h2 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 1rem;">Pedido Confirmado!</h2>
+            <p style="color: var(--text-gray); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem;">Obrigada pela sua compra! Você receberá um e-mail de confirmação em breve com os detalhes do pedido.</p>
+            <a href="index.html" class="btn">Voltar ao Início</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ink Studio. Todos os direitos reservados.</p>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        function selectTab(tab) {
+            document.querySelectorAll('.payment-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('form-cartao').style.display = 'none';
+            document.getElementById('form-pix').style.display = 'none';
+            document.getElementById('form-boleto').style.display = 'none';
+            document.getElementById('form-' + tab).style.display = 'block';
+        }
+
+        function finalizarPedido() {
+            document.getElementById('checkout-form-wrapper').style.display = 'none';
+            const successMsg = document.getElementById('success-message');
+            successMsg.style.display = 'block';
+            successMsg.style.opacity = '0';
+            setTimeout(() => { successMsg.style.transition = 'opacity 0.5s'; successMsg.style.opacity = '1'; }, 50);
+            if(typeof localStorage !== 'undefined') {
+                localStorage.setItem('cart-count', 0);
+            }
+        }
+
+        // Máscara cartão
+        document.getElementById('num-cartao').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/\D/g,'').substring(0,16);
+            e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+        });
+        document.getElementById('validade').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/\D/g,'').substring(0,4);
+            if(v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+            e.target.value = v;
+        });
+    </script>
+</body>
+</html>
